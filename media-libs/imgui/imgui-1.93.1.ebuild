@@ -16,12 +16,14 @@ SRC_URI="https://github.com/ocornut/imgui/archive/v${PV}.tar.gz -> imgui-${PV}.t
 
 LICENSE="MIT"
 SLOT="0/${PV}"
-KEYWORDS="~amd64"
-IUSE="allegro5 glfw sdl2 sdl3 sdl2-renderer sdl3-renderer opengl vulkan webgpu"
+KEYWORDS="~amd64 ~arm ~arm64 ~x86"
+IUSE="allegro5 glfw sdl2 sdl3 sdl2-renderer sdl3-renderer opengl vulkan webgpu X"
+
+RESTRICT="mirror"
 
 RDEPEND="
 	dev-libs/stb:=
-	media-libs/libglvnd[${MULTILIB_USEDEP}]
+	media-libs/libglvnd[${MULTILIB_USEDEP},X?]
 	media-libs/glew[${MULTILIB_USEDEP}]
 	allegro5? ( media-libs/allegro:5[${MULTILIB_USEDEP}] )
 	glfw? ( media-libs/glfw:0[${MULTILIB_USEDEP}] )
